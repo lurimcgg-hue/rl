@@ -1,0 +1,82 @@
+# RevonLogin - by RevonMC
+# Needs RevonAPI + ProtocolLib on an offline-mode server (online-mode=false) to tell premium from cracked.
+
+cracked:
+  # true  = cracked players may join (they /register + /login). Premium players are verified with Mojang.
+  # false = only Mojang-verified premium players may stay, everybody else is kicked.
+  allow: true
+
+premium:
+  # VERIFIED (recommended, secure): a player is premium ONLY if RevonAPI really verified him with Mojang
+  #   (encryption handshake + session server). Names added with /renpremium become PROTECTED.
+  # FLAG (insecure): anyone using a name added with /renpremium skips login, even a cracked player.
+  mode: VERIFIED
+  # How long a protected premium name waits for RevonAPI to confirm the owner before it is kicked
+  verify-wait-ticks: 100
+  # Unknown name that exists at Mojang (checked through the Mojang API) = premium name.
+  # A player using it who is not verified by RevonAPI is an impersonator and gets kicked.
+  protect-unknown-premium-names: true
+  # A player with an online (v4) UUID on an offline server (proxy / premiumUuid) must match the UUID that
+  # the Mojang API returns for his name. Stops UUID spoofing through weak proxy forwarding.
+  api-double-check-uuid: true
+
+api:
+  # How long Mojang answers are cached (Mojang allows ~600 lookups per 10 minutes per IP)
+  cache-minutes: 10
+  # KICK  = Mojang can't be reached -> unverified players are kicked (secure)
+  # ALLOW = Mojang can't be reached -> treat them as cracked players (/register + /login)
+  on-error: KICK
+
+security:
+  # After max-attempts wrong passwords the NAME is locked for this long (also blocks re-joining)
+  lockout-seconds: 300
+
+min-password-length: 4
+max-password-length: 32
+max-attempts: 5
+login-timeout-seconds: 60
+prompt-interval-ticks: 60
+
+# Commands allowed before login (lowercase, no slash)
+allowed-commands: [login, l, register, reg]
+
+messages:
+  title-register: "&6&lRevon Register"
+  subtitle-register: "&e/register pass pass"
+  title-login: "&6&lRevon Login"
+  subtitle-login: "&e/login pass"
+  chat-register: "&6Revon &8» &eUse &f/register <pass> <pass>"
+  chat-login: "&6Revon &8» &eUse &f/login <pass>"
+  premium-name-protected: "&cThis name belongs to a premium account.\n&eJoin using the original premium account."
+  admin-premium-ok-verified: "&a%name% is now protected: only the real premium account can use this name."
+  premium-verifying: "&eVerifying your premium account..."
+  premium-uuid-mismatch: "&cYour UUID does not match the premium account of this name."
+  cracked-not-allowed: "&cThis server only accepts premium (original) accounts."
+  api-error: "&cCould not verify your name with Mojang. Please try again in a minute."
+  locked-out: "&cToo many wrong passwords. This name is locked for a while."
+  admin-info: "&6%name% &8» &e%type% &8| &7premium uuid: &f%uuid%"
+  premium: "&aYour premium account does not require login."
+  registered: "&aRegistered successfully. You are now logged in."
+  logged-in: "&aLogged in successfully."
+  already-registered: "&cYou are already registered. Use /login <pass>."
+  not-registered: "&cYou are not registered. Use /register <pass> <pass>."
+  already-logged: "&cYou are already logged in."
+  mismatch: "&cPasswords do not match."
+  too-short: "&cPassword must be at least %min% characters."
+  too-long: "&cPassword must be at most %max% characters."
+  wrong-password: "&cWrong password. (%left% attempts left)"
+  too-many-attempts: "&cToo many wrong attempts."
+  timeout: "&cLogin timeout."
+  not-logged: "&cYou must login first."
+  usage-register: "&cUsage: /register <pass> <pass>"
+  usage-login: "&cUsage: /login <pass>"
+  no-permission: "&cNo permission."
+  admin-unregistered: "&aUnregistered %name%. They must register again."
+  admin-pass-changed: "&aPassword of %name% changed."
+  admin-not-found: "&c%name% has no password account."
+  admin-premium-ok: "&a%name% is now a premium account (no login needed)."
+  admin-premium-fail: "&c%name% is not a premium (Mojang) account."
+  admin-premium-error: "&cCould not reach Mojang. Try again later."
+  admin-usage: "&cUsage: /renlogin unregister <name> | /renlogin pass <name> <newpass> | /renlogin info <name>"
+  admin-usage-premium: "&cUsage: /renpremium <name>"
+  invalid-name: "&cInvalid player name."
